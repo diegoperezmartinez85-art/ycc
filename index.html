@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="robots" content="noindex"><meta name="nx-build" content="12020939">
+<meta name="robots" content="noindex"><meta name="nx-build" content="12021134">
 <meta name="theme-color" content="#0b7fb5">
 
 <link rel="apple-touch-icon" href="/icon-192.png"><link rel="icon" href="/icon-192.png">
@@ -952,6 +952,78 @@ addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x;if(Math.a
 addEventListener('pointerup',()=>{if(d){d.b.style.cursor='';d=null}},true);
 addEventListener('click',e=>{if(moved&&box(e.target)){e.preventDefault();e.stopPropagation();moved=false}},true);
 const st=document.createElement('style');st.textContent='@media (hover:hover) and (pointer:fine){.chips,.hrs2{cursor:grab}}';document.head.appendChild(st)}
+</script>
+<style>
+.srch{display:flex;gap:8px;align-items:center}.srch .box{flex:1;min-width:0}
+#nxb{flex:none;position:relative;width:48px;height:48px;border-radius:16px;border:0;background:#fff;box-shadow:0 6px 22px rgba(14,50,71,.13),inset 0 0 0 1.5px var(--line);display:grid;place-items:center;color:var(--ink);cursor:pointer}
+#nxb svg{width:22px;height:22px;transform-origin:50% 10%}
+#nxb i{position:absolute;top:5px;right:5px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#e23b3b;color:#fff;font:800 11px/19px Nunito,system-ui,sans-serif;font-style:normal;display:none;box-shadow:0 0 0 2px #fff}
+#nxb.has i{display:block}
+#nxb.ring svg{animation:nxring 1s ease}
+@keyframes nxring{0%,100%{transform:rotate(0)}15%{transform:rotate(18deg)}35%{transform:rotate(-15deg)}55%{transform:rotate(10deg)}75%{transform:rotate(-6deg)}}
+#nxn{position:fixed;inset:0;z-index:70;background:rgba(8,30,45,.45);display:none;align-items:flex-start;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 66px) 12px 12px}
+#nxn.on{display:flex}
+#nxn .pn{width:100%;max-width:440px;background:#fff;border-radius:22px;box-shadow:0 24px 60px rgba(8,30,45,.35);overflow:hidden;animation:nxin .25s ease}
+@keyframes nxin{from{opacity:0;transform:translateY(-12px)}}
+#nxn header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px 8px 18px}
+#nxn h3{font:700 20px Fredoka,system-ui,sans-serif;color:var(--ink)}
+#nxn header small{display:flex;align-items:center;gap:6px;font:700 12.5px Nunito,system-ui,sans-serif;color:var(--mut);margin-top:2px}
+#nxn header small em{width:8px;height:8px;border-radius:4px;background:#21a249;box-shadow:0 0 0 4px rgba(33,162,73,.15)}
+#nxn .x{flex:none;border:0;background:#f1f5f8;width:38px;height:38px;border-radius:12px;font-size:22px;line-height:1;cursor:pointer;color:var(--ink)}
+#nxn ul{list-style:none;max-height:62vh;overflow:auto;padding:4px 12px 14px}
+#nxn li{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:16px;margin-top:8px;background:#f6f9fb}
+#nxn li.nw{background:#eef8fd;box-shadow:inset 0 0 0 1.5px rgba(11,127,181,.28)}
+#nxn li .ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff}
+#nxn li .ic svg{width:20px;height:20px}
+#nxn li b{font:700 15px/1.35 Nunito,system-ui,sans-serif;color:var(--ink);display:block}
+#nxn li span{display:flex;gap:8px;align-items:center;font:700 12px Nunito,system-ui,sans-serif;color:var(--mut);margin-top:4px}
+#nxn li span u{text-decoration:none;font:800 10.5px Nunito,system-ui,sans-serif;letter-spacing:.04em;color:#0b7fb5;background:#dff2fb;padding:2px 7px;border-radius:6px}
+#nxn .em{padding:34px 18px;text-align:center;color:var(--mut);font:700 14px Nunito,system-ui,sans-serif}
+#nxt{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:80;max-width:440px;margin:0 auto;background:#0e3247;color:#fff;border-radius:18px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 18px 40px rgba(8,30,45,.35);transform:translateY(-160%);transition:transform .4s cubic-bezier(.2,.9,.3,1.2);cursor:pointer}
+#nxt.on{transform:none}
+#nxt .ic{flex:none;width:36px;height:36px;border-radius:12px;background:#0b7fb5;display:grid;place-items:center}
+#nxt .ic svg{width:20px;height:20px}
+#nxt b{font:800 11.5px Nunito,system-ui,sans-serif;letter-spacing:.04em;color:#9fdcff;display:block}
+#nxt span{font:700 14.5px/1.3 Nunito,system-ui,sans-serif}
+</style>
+<script>
+/* nx-bell: campanita de avisos + avisos para todos los celulares desde el servidor */
+(function(){
+const $=i=>document.getElementById(i),KEY='ycc_panel_v1',KS='ycc_seen_av',API='https://nexos-mapas.diegoperezmartinez85.workers.dev',B='ycc';
+const BELL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>';
+const IC={aviso:['#0b7fb5','<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12"/>','Aviso'],
+ pub:['#e2468f','<path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>','Promo'],
+ tip:['#21a249','<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>','Consejo']};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const svg=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
+const box=document.querySelector('.srch');if(!box)return;
+const b=document.createElement('button');b.id='nxb';b.type='button';b.setAttribute('aria-label','Avisos del parque');b.innerHTML=BELL+'<i></i>';
+const sug=$('sug');box.insertBefore(b,sug);
+const n=document.createElement('div');n.id='nxn';n.innerHTML='<div class="pn" role="dialog" aria-label="Avisos del parque"><header><div><h3>Avisos del parque</h3><small><em></em>En vivo desde el panel del parque</small></div><button class="x" type="button" aria-label="Cerrar">×</button></header><ul id="nxl"></ul></div>';document.body.appendChild(n);
+const t=document.createElement('div');t.id='nxt';t.innerHTML='<div class="ic">'+BELL+'</div><div><b>NUEVO AVISO</b><span id="nxtt"></span></div>';document.body.appendChild(t);
+let seen=[];try{seen=JSON.parse(localStorage.getItem(KS)||'[]')}catch(e){}
+const saveSeen=()=>{try{localStorage.setItem(KS,JSON.stringify(seen.slice(-80)))}catch(e){}};
+const data=()=>{try{return (window.YCC&&YCC.data&&YCC.data())||null}catch(e){return null}};
+const list=()=>{const d=data();return (d&&d.av||[]).filter(a=>a&&a.on&&a.t)};
+let known=new Set(list().map(a=>a.t)),first=true;
+function paint(){const L=list(),un=L.filter(a=>!seen.includes(a.t));const i=b.querySelector('i');i.textContent=un.length>9?'9+':un.length;b.classList.toggle('has',un.length>0);
+ const ul=$('nxl');ul.innerHTML=L.length?L.map(a=>{const k=IC[a.tipo]||IC.aviso;return '<li class="'+(seen.includes(a.t)?'':'nw')+'"><div class="ic" style="background:'+k[0]+'">'+svg(k[1])+'</div><div><b>'+esc(a.t)+'</b><span><u>'+k[2].toUpperCase()+'</u>'+(seen.includes(a.t)?'':'Nuevo')+'</span></div></li>'}).join(''):'<div class="em">No hay avisos por ahora.<br>Cuando el parque publique algo, aparece acá.</div>'}
+function open(){paint();n.classList.add('on');list().forEach(a=>{if(!seen.includes(a.t))seen.push(a.t)});saveSeen();setTimeout(paint,1600)}
+function close(){n.classList.remove('on');paint()}
+b.onclick=open;n.onclick=e=>{if(e.target===n||e.target.closest('.x'))close()};
+t.onclick=()=>{t.classList.remove('on');open()};
+function check(){const L=list(),fresh=L.filter(a=>!known.has(a.t)&&!seen.includes(a.t));L.forEach(a=>known.add(a.t));
+ if(fresh.length&&!first){const lp=$('livep');if(lp)lp.classList.remove('on');$('nxtt').textContent=fresh[fresh.length-1].t;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),5200);b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring');try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}}
+ first=false;paint()}
+const prev=window.YCC&&YCC.onRefresh;if(window.YCC)YCC.onRefresh=function(){prev&&prev();check()};
+paint();first=false;
+/* avisos para todos: si el parque publica desde el panel conectado, el mapa lo toma del servidor */
+let bc=null;try{bc=new BroadcastChannel('ycc')}catch(e){}
+async function pull(){try{const r=await fetch(API+'/data?b='+B+'&t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const d=await r.json();if(!d||!Array.isArray(d.av))return;
+ let cur=null;try{cur=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+ if(cur&&cur.ts&&d.ts&&cur.ts>=d.ts)return;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){return}bc&&bc.postMessage('cloud')}catch(e){}}
+pull();setInterval(()=>{if(!document.hidden)pull()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
+})();
 </script>
 </body>
 </html>
