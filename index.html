@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="robots" content="noindex"><meta name="nx-build" content="12021624">
+<meta name="robots" content="noindex"><meta name="nx-build" content="12031009">
 <meta name="theme-color" content="#0b7fb5">
 
 <link rel="apple-touch-icon" href="/icon-192.png"><link rel="icon" href="/icon-192.png">
@@ -980,7 +980,7 @@ const st=document.createElement('style');st.textContent='@media (hover:hover) an
 #nxn li span u{text-decoration:none;font:800 10.5px Nunito,system-ui,sans-serif;letter-spacing:.04em;color:#0b7fb5;background:#dff2fb;padding:2px 7px;border-radius:6px}
 #nxn .em{padding:34px 18px;text-align:center;color:var(--mut);font:700 14px Nunito,system-ui,sans-serif}
 #nxt{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:80;max-width:440px;margin:0 auto;background:#0e3247;color:#fff;border-radius:18px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 18px 40px rgba(8,30,45,.35);transform:translateY(-160%);transition:transform .4s cubic-bezier(.2,.9,.3,1.2);cursor:pointer}
-#nxt.on{transform:none}
+#nxt.on{transform:none}body.nxt-on #livep{display:none!important}
 #nxt .ic{flex:none;width:36px;height:36px;border-radius:12px;background:#0b7fb5;display:grid;place-items:center}
 #nxt .ic svg{width:20px;height:20px}
 #nxt b{font:800 11.5px Nunito,system-ui,sans-serif;letter-spacing:.04em;color:#9fdcff;display:block}
@@ -1011,9 +1011,9 @@ function paint(){const L=list(),un=L.filter(a=>!seen.includes(a.t));const i=b.qu
 function open(){paint();n.classList.add('on');list().forEach(a=>{if(!seen.includes(a.t))seen.push(a.t)});saveSeen();setTimeout(paint,1600)}
 function close(){n.classList.remove('on');paint()}
 b.onclick=open;n.onclick=e=>{if(e.target===n||e.target.closest('.x'))close()};
-t.onclick=()=>{t.classList.remove('on');open()};
+t.onclick=()=>{t.classList.remove('on');document.body.classList.remove('nxt-on');open()};
 function check(){const L=list(),fresh=L.filter(a=>!known.has(a.t)&&!seen.includes(a.t));L.forEach(a=>known.add(a.t));
- if(fresh.length&&!first){const lp=$('livep');if(lp)lp.classList.remove('on');$('nxtt').textContent=fresh[fresh.length-1].t;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),5200);b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring');try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}}
+ if(fresh.length&&!first){const lp=$('livep');if(lp)lp.classList.remove('on');$('nxtt').textContent=fresh[fresh.length-1].t;t.classList.add('on');document.body.classList.add('nxt-on');clearTimeout(t._h);t._h=setTimeout(()=>{t.classList.remove('on');document.body.classList.remove('nxt-on')},5200);b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring');try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}}
  first=false;paint()}
 const prev=window.YCC&&YCC.onRefresh;if(window.YCC)YCC.onRefresh=function(){prev&&prev();check()};
 paint();first=false;
